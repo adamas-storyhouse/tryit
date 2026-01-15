@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Try-On</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">✨</span>
+        <h1>Style<span class="accent">Fit</span></h1>
+      </div>
+      <p class="tagline">AI-Powered Virtual Fitting Room</p>
+    </header>
+
+    <!-- API Key Section -->
+    <section class="section api-section" id="apiSection">
+      <div class="section-header">
+        <span class="section-icon">🔑</span>
+        <h2>API Setup</h2>
+      </div>
+      <div class="api-input-group">
+        <input type="password" id="apiKeyInput" placeholder="Enter your Gemini API key" />
+        <button id="saveApiKey" class="btn btn-small">Save</button>
+      </div>
+      <p class="hint">Get your free API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+    </section>
+
+    <!-- Photo Section -->
+    <section class="section photo-section">
+      <div class="section-header">
+        <span class="section-icon">📸</span>
+        <h2>Your Photo</h2>
+      </div>
+      
+      <!-- Upload Area -->
+      <div class="upload-container" id="uploadContainer">
+        <input type="file" id="photoInput" accept="image/*" hidden />
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📤</div>
+          <p class="upload-text">Click or drag to upload your photo</p>
+          <p class="upload-hint">JPG, PNG up to 10MB</p>
+        </div>
+      </div>
+
+      <!-- Saved Photo View -->
+      <div class="saved-photo-container" id="savedPhotoContainer" style="display: none;">
+        <img id="savedPhoto" alt="Your saved photo" />
+        <div class="photo-badge">✓ Saved</div>
+      </div>
+
+      <!-- Photo Controls -->
+      <div class="photo-controls" id="photoControls" style="display: none;">
+        <button id="changePhoto" class="btn btn-secondary">
+          <span class="btn-icon">🔄</span>
+          Change Photo
+        </button>
+      </div>
+    </section>
+
+    <!-- Instructions -->
+    <section class="section instructions-section">
+      <div class="section-header">
+        <span class="section-icon">✨</span>
+        <h2>How to Use</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <p>Upload your photo above</p>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <p>Browse any fashion website</p>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <p>Right-click on a product image</p>
+        </div>
+        <div class="step">
+          <span class="step-number">4</span>
+          <p>Click "✨ Try On" button</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

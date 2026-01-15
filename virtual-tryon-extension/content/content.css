@@ -1,0 +1,380 @@
+/* Virtual Try-On Modal Styles */
+
+/* Import font in content script */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+/* Hover Button - Bypasses right-click restrictions */
+.vto-hover-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+  color: white !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 10px;
+  font-family: 'Syne', system-ui, -apple-system, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.vto-hover-btn:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 6px 28px rgba(99, 102, 241, 0.6), 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.vto-hover-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.vto-hover-btn:focus {
+  outline: none !important;
+}
+
+/* Modal Overlay */
+.vto-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.vto-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal Container */
+.vto-modal {
+  background: linear-gradient(180deg, #12121a 0%, #0a0a0f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 100px rgba(99, 102, 241, 0.2);
+  transform: scale(0.95) translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.vto-modal-overlay.active .vto-modal {
+  transform: scale(1) translateY(0);
+}
+
+/* Close Button */
+.vto-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.vto-close-btn:hover {
+  background: rgba(99, 102, 241, 0.3);
+  transform: rotate(90deg);
+}
+
+/* Header */
+.vto-header {
+  text-align: center;
+  padding: 30px 30px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vto-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.vto-logo span {
+  font-weight: 400;
+}
+
+.vto-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #a0a0b0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+/* Content */
+.vto-content {
+  padding: 30px;
+}
+
+/* Loading State */
+.vto-loading {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.vto-spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 30px;
+}
+
+.vto-spinner-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3px solid transparent;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: vto-spin 1.2s linear infinite;
+}
+
+.vto-spinner-ring:nth-child(2) {
+  width: 70%;
+  height: 70%;
+  top: 15%;
+  left: 15%;
+  border-top-color: #8b5cf6;
+  animation-duration: 1s;
+  animation-direction: reverse;
+}
+
+.vto-spinner-ring:nth-child(3) {
+  width: 40%;
+  height: 40%;
+  top: 30%;
+  left: 30%;
+  border-top-color: #06b6d4;
+  animation-duration: 0.8s;
+}
+
+@keyframes vto-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.vto-loading-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.vto-loading-subtext {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #606070;
+}
+
+/* Result State */
+.vto-result {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.vto-result-header {
+  text-align: center;
+}
+
+.vto-result-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vto-images-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.vto-image-wrapper {
+  flex: 1;
+  max-width: 100%;
+  position: relative;
+}
+
+.vto-image-wrapper img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.vto-result-image img {
+  border-color: #6366f1;
+  box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+}
+
+.vto-image-label {
+  display: block;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #a0a0b0;
+  margin-top: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Actions */
+.vto-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.vto-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.vto-btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+}
+
+.vto-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+}
+
+.vto-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.vto-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #6366f1;
+}
+
+/* Error State */
+.vto-error {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.vto-error-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.vto-error h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.vto-error-message {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: #f87171;
+  margin-bottom: 8px;
+}
+
+.vto-error-suggestion {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  color: #a0a0b0;
+  margin-bottom: 24px;
+}
+
+/* Scrollbar */
+.vto-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vto-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vto-modal::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .vto-modal {
+    margin: 10px;
+    border-radius: 16px;
+  }
+  
+  .vto-images-container {
+    flex-direction: column;
+  }
+  
+  .vto-actions {
+    flex-direction: column;
+  }
+  
+  .vto-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Extension Icons</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 40px;
+      background: #1a1a25;
+      color: white;
+    }
+    h1 { margin-bottom: 20px; }
+    .icon-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .icon-box {
+      background: #12121a;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .icon-box p {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #888;
+    }
+    canvas {
+      border-radius: 8px;
+    }
+    button {
+      background: linear-gradient(135deg, #ff3366, #ff6b9d);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      transform: translateY(-2px);
+    }
+    .instructions {
+      background: #12121a;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 30px;
+    }
+    .instructions li {
+      margin: 10px 0;
+      color: #a0a0b0;
+    }
+  </style>
+</head>
+<body>
+  <h1>👗 Virtual Try-On Icon Generator</h1>
+  <div class="icon-container" id="iconContainer"></div>
+  <button onclick="downloadAll()">Download All Icons</button>
+  
+  <div class="instructions">
+    <h3>Instructions:</h3>
+    <ol>
+      <li>Click "Download All Icons" to download all icon sizes</li>
+      <li>Save them to the <code>icons/</code> folder</li>
+      <li>Name them: icon16.png, icon32.png, icon48.png, icon128.png</li>
+    </ol>
+  </div>
+
+  <script>
+    const sizes = [16, 32, 48, 128];
+    const canvases = {};
+
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const scale = size / 128;
+
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#ff3366');
+      gradient.addColorStop(0.5, '#ff6b9d');
+      gradient.addColorStop(1, '#ffa07a');
+
+      // Circle background
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/2 - 2*scale, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // Dress/clothing shape
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.beginPath();
+      ctx.moveTo(size * 0.5, size * 0.2);  // Top center
+      ctx.lineTo(size * 0.35, size * 0.4); // Left shoulder
+      ctx.lineTo(size * 0.38, size * 0.4);
+      ctx.lineTo(size * 0.38, size * 0.7); // Left bottom
+      ctx.lineTo(size * 0.62, size * 0.7); // Right bottom
+      ctx.lineTo(size * 0.62, size * 0.4);
+      ctx.lineTo(size * 0.65, size * 0.4); // Right shoulder
+      ctx.closePath();
+      ctx.fill();
+
+      // Head circle
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.3, size * 0.08, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.fill();
+
+      // Skirt bottom
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.beginPath();
+      ctx.moveTo(size * 0.32, size * 0.72);
+      ctx.lineTo(size * 0.68, size * 0.72);
+      ctx.lineTo(size * 0.65, size * 0.82);
+      ctx.lineTo(size * 0.35, size * 0.82);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Generate all icons
+    sizes.forEach(size => {
+      const container = document.getElementById('iconContainer');
+      const box = document.createElement('div');
+      box.className = 'icon-box';
+      
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      canvas.id = `icon${size}`;
+      canvases[size] = canvas;
+      
+      drawIcon(canvas, size);
+      
+      box.appendChild(canvas);
+      box.innerHTML += `<p>${size}x${size}</p>`;
+      container.appendChild(box);
+    });
+
+    function downloadAll() {
+      sizes.forEach(size => {
+        const canvas = canvases[size];
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
+
